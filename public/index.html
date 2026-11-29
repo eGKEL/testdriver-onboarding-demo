@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A small, local task-list demo for testing add, complete, filter and delete flows.">
+    <title>Launchpad — TestDriver onboarding demo</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Launchpad home"><span class="brand-mark" aria-hidden="true">L</span>Launchpad</a>
+        <span class="demo-badge">Screening demo</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little focus goes a long way</p>
+        <h1 id="page-title">Plan a small release.</h1>
+        <p class="subtitle">Add a task, check it off, and keep the next step in view.</p>
+      </section>
+
+      <section class="task-card" aria-labelledby="tasks-heading">
+        <div class="card-heading">
+          <div>
+            <p class="section-label">Your checklist</p>
+            <h2 id="tasks-heading">Today's tasks</h2>
+          </div>
+          <button class="text-button" id="reset-demo" type="button">Reset demo</button>
+        </div>
+
+        <div class="progress-summary" aria-label="Task progress">
+          <p><strong id="completed-count">0</strong> of <strong id="total-count">0</strong> completed</p>
+          <span id="remaining-count">0 tasks left</span>
+        </div>
+        <progress id="progress" aria-label="Tasks completed" value="0" max="1"></progress>
+
+        <form id="task-form" class="task-form" autocomplete="off">
+          <label class="sr-only" for="new-task">New task</label>
+          <input id="new-task" name="task" type="text" maxlength="120" placeholder="What needs to get done?" required>
+          <button class="primary-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <span id="visible-count" class="visible-count">0 tasks shown</span>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-symbol" aria-hidden="true">✓</span>
+          <h3 id="empty-title">No tasks here yet.</h3>
+          <p id="empty-description">Add a task to get started.</p>
+        </div>
+      </section>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <footer>This local demo uses sample data. Changes are kept only in this browser.</footer>
+    </main>
+  </body>
+</html>
